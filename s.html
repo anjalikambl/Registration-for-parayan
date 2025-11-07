@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>श्री स्वामी समर्थ - गुरुचरित्र पारायण सेवा नोंदणी</title>
+  <style>
+    body {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      background-color: #fff;
+      margin: 0; padding: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 575px; margin: 0 auto;
+      background: #fff;
+      border: 3px solid #ff9d00; border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 8px rgba(255,165,0,0.3);
+    }
+    h1 {color:#ff6600;text-align:center;margin-bottom:5px;}
+    h2 {text-align:center;color:#222;margin-top:0;font-size:20px;}
+    .sub{text-align:center;font-size:13px;color:#555;margin-bottom:10px;}
+    hr{border:none;border-top:1px solid #ddd;margin:15px 0;}
+    label{display:block;margin:10px 0 5px;font-weight:bold;}
+    input,textarea{
+      width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px;
+    }
+    textarea{resize:vertical;min-height:60px;}
+    button{
+      width:100%;margin-top:12px;padding:10px;border:none;border-radius:6px;
+      font-size:16px;font-weight:bold;cursor:pointer;
+    }
+    .submit-btn{background-color:#ff9900;color:white;}
+    .submit-btn:hover{background-color:#e68700;}
+    .reset-btn{background-color:#ccc;color:#222;}
+
+    /* Styles for the Thank You message */
+    .thank-you-card {
+      text-align: center;
+      padding: 30px;
+    }
+    .thank-you-card h1 {color:#ff6600;margin-bottom:10px;}
+    .thank-you-card p {font-size:16px;margin:10px 0;}
+    .thank-you-card a {
+      display:inline-block;margin-top:20px;
+      background:#ff9900;color:white;
+      padding:10px 18px;border-radius:8px;
+      text-decoration:none;font-weight:bold;
+    }
+    .thank-you-card a:hover{background:#e68700;}
+    /* Hide the thank you message by default */
+    #thankYouMessage { display: none; }
+
+    /* Style for error message */
+    .error-message {
+        color: #d9534f; /* Red */
+        text-align: center;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="registrationFormContent">
+        <h1>॥ श्री स्वामी समर्थ ॥</h1>
+        <h2>गुरुचरित्र पारायण / सेवा नोंदणी</h2>
+        <p class="sub">!! दत्त जयंती निमित्त !!<br>श्री स्वामी समर्थ अध्यात्मिक विकास व बालसंस्कार केंद्र, छ. शिवाजी नगर, छ. संभाजीनगर.</p>
+        <hr>
+        <p><b>📅 पारायण सप्ताह दिनांक:</b> २८ नोव्हेंबर ते ५ डिसेंबर</p>
+
+        <form id="parayanForm">
+          <label for="fullName">पूर्ण नाव *</label>
+          <input type="text" id="fullName" name="fullName" required>
+
+          <label for="mobile">मोबाईल नंबर *</label>
+          <input type="tel" id="mobile" name="mobile" required pattern="[0-9]{10}" maxlength="10">
+
+          <label>तुमच्याकडे गुरुचरित्र ग्रंथ आहे का? *</label>
+          <div>
+            <label><input type="radio" name="granth" value="हो (आहे)" required> हो (आहे)</label>
+            <label><input type="radio" name="granth" value="नाही (केंद्रातून हवा आहे)"> नाही (केंद्रातून हवा आहे)</label>
+          </div>
+
+          <label>लिंग *</label>
+          <div>
+            <label><input type="radio" name="gender" value="पुरुष" required> पुरुष</label>
+            <label><input type="radio" name="gender" value="महिला" required> महिला</label>
+          </div>
+
+          <label for="address">पत्ता (ऐच्छिक)</label>
+          <textarea id="address" name="address"></textarea>
+          
+          <div id="formError" class="error-message" style="display: none;"></div>
+
+          <button type="submit" class="submit-btn">🕉️ नाव नोंदवा</button>
+          <button type="reset" class="reset-btn">मागे जा</button>
+        </form>
+    </div>
+
+    <div id="thankYouMessage" class="thank-you-card">
+        <h1>🙏 श्री स्वामी समर्थ 🙏</h1>
+        <p>आपले नाव सेवेत यशस्वीपणे नोंदवले गेले आहे.</p>
+        <p>आपल्या सहकार्याबद्दल मनःपूर्वक धन्यवाद!</p>
+        <a href="#">↩️ परत जा</a> </div>
+
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbww6o8WDVY-8pkZeN6jJXsiMVSPV13zbUbAvFgEPKZnWgnbeEMD1HCZN9mw1L1-n-Jftw/exec";
+    const form = document.getElementById("parayanForm");
+    const formContent = document.getElementById("registrationFormContent");
+    const thankYou = document.getElementById("thankYouMessage");
+    const formError = document.getElementById("formError");
+
+    const originalButtonText = '🕉️ नाव नोंदवा';
+
+    // Function to reset the button and display the error
+    function resetFormState(message) {
+        const submitBtn = form.querySelector('.submit-btn');
+        submitBtn.textContent = originalButtonText;
+        submitBtn.disabled = false;
+        
+        // Display error message in the designated area
+        formError.textContent = "⚠️ त्रुटी: " + message;
+        formError.style.display = 'block';
+
+        // Scroll to the error message (optional)
+        formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      // Hide previous error message
+      formError.style.display = 'none';
+      formError.textContent = '';
+
+      // Disable button and show loading indicator
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = 'नोंदणी करत आहे...';
+      submitBtn.disabled = true;
+
+      const formData = new FormData(form);
+      try {
+        const response = await fetch(scriptURL, { method: "POST", body: formData });
+        
+        if (!response.ok) {
+            // Handle HTTP errors (e.g., 404, 500) that might not return JSON
+            throw new Error(`सर्व्हर त्रुटी: ${response.status} ${response.statusText}`);
+        }
+
+        const result = await response.json();
+        
+        if (result.status === "success") {
+          // On success, hide the form and show the thank you message
+          formContent.style.display = 'none';
+          thankYou.style.display = 'block';
+        } else {
+          // Handle custom server-side errors (e.g., Google Script returns status: error)
+          const errorMessage = result.message || "अज्ञात त्रुटी, कृपया पुन्हा प्रयत्न करा.";
+          resetFormState(errorMessage);
+        }
+      } catch (error) {
+        // Handle network errors or thrown HTTP errors
+        const message = error.message.includes("सर्व्हर त्रुटी") 
+            ? error.message 
+            : "सर्व्हरशी संपर्क साधता आला नाही. तुमचे इंटरनेट तपासा.";
+        resetFormState(message);
+      }
+    });
+  </script>
+</body>
+</html>
